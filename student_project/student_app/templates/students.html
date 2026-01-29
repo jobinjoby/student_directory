@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Classroom Students</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+        .student {
+            background: white;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        .passed {
+            color: green;
+            font-weight: bold;
+        }
+        .failed {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Students List</h1>
+
+{% if students %}
+    {% for student in students %}
+        <div class="student">
+            <p>Name: {{ student.name }}</p>
+            <p>Grade: {{ student.grade }}</p>
+
+            {% if student.passed %}
+                <p class="passed">Passed</p>
+            {% else %}
+                <p class="failed">Failed</p>
+            {% endif %}
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No students found.</p>
+{% endif %}
+
+</body>
+</html>
